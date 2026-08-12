@@ -17,7 +17,7 @@ import SettingsManager from './components/SettingsManager';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('kasir');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false); // Default sembunyi/tertutup
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const navItems = [
     { id: 'kasir', label: 'Kasir / POS', icon: Store },
@@ -28,8 +28,8 @@ export default function App() {
   ];
 
   return (
-    <div className="flex h-screen bg-slate-50 overflow-hidden relative">
-      {/* Backdrop Gelap saat Navbar Kiri Terbuka */}
+    <div className="flex h-screen w-screen bg-slate-50 overflow-hidden relative font-sans">
+      {/* Backdrop Gelap saat Navigation Drawer Kiri Terbuka */}
       {isSidebarOpen && (
         <div
           className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 transition-opacity"
@@ -37,14 +37,13 @@ export default function App() {
         />
       )}
 
-      {/* Sidebar Navigation (Overlay Slide-In) */}
+      {/* Navigation Drawer (Sidebar Menu Kiri) */}
       <aside
         className={`fixed top-0 left-0 z-50 h-full w-64 bg-[#034D35] text-white p-5 flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-in-out select-none ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="space-y-6">
-          {/* Logo / Header Navbar */}
           <div className="flex items-center justify-between border-b border-emerald-800/60 pb-4">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-emerald-500/20 rounded-xl border border-emerald-400/30">
@@ -58,7 +57,6 @@ export default function App() {
               </div>
             </div>
             
-            {/* Tombol Tutup Navbar */}
             <button
               onClick={() => setIsSidebarOpen(false)}
               className="p-1.5 hover:bg-emerald-800/60 rounded-xl transition text-emerald-200 outline-none"
@@ -67,7 +65,6 @@ export default function App() {
             </button>
           </div>
 
-          {/* Menu Items */}
           <nav className="space-y-1.5">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -77,7 +74,7 @@ export default function App() {
                   key={item.id}
                   onClick={() => {
                     setActiveTab(item.id);
-                    setIsSidebarOpen(false); // Otomatis sembunyikan navbar setelah pilih menu
+                    setIsSidebarOpen(false);
                   }}
                   className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-xs font-bold transition duration-200 outline-none ${
                     isActive
@@ -93,7 +90,6 @@ export default function App() {
           </nav>
         </div>
 
-        {/* Footer Navbar / Keluar */}
         <div className="border-t border-emerald-800/60 pt-4">
           <button className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold text-red-300 hover:bg-red-500/10 transition outline-none">
             <LogOut size={18} />
@@ -104,12 +100,12 @@ export default function App() {
 
       {/* Area Konten Utama */}
       <div className="flex-1 flex flex-col h-full overflow-hidden">
-        {/* Top Header dengan Tombol Hamburger (☰) */}
-        <header className="bg-white border-b border-slate-200/80 px-4 py-3 flex items-center gap-3">
+        {/* Top Header Navbar */}
+        <header className="h-14 bg-white border-b border-slate-200/80 px-4 flex items-center gap-3 shrink-0">
           <button
             onClick={() => setIsSidebarOpen(true)}
             className="p-2 hover:bg-slate-100 rounded-xl text-slate-700 transition outline-none active:scale-95"
-            title="Buka Menu"
+            title="Buka Menu Navigation"
           >
             <Menu size={22} />
           </button>
@@ -118,8 +114,8 @@ export default function App() {
           </span>
         </header>
 
-        {/* Dynamic Screen Render */}
-        <main className="flex-1 overflow-y-auto">
+        {/* Dynamic View */}
+        <main className="flex-1 h-[calc(100vh-56px)] overflow-hidden relative">
           {activeTab === 'kasir' && <PosSystem />}
           {activeTab === 'laporan' && <SalesReport />}
           {activeTab === 'stok' && <InventoryManager />}
