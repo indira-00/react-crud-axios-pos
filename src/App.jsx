@@ -7,13 +7,16 @@ import {
   Settings, 
   LogOut, 
   Menu, 
-  X 
+  X,
+  FileText // 1. Tambah ikon ini
 } from 'lucide-react';
+
 import PosSystem from './components/PosSystem';
 import SalesReport from './components/SalesReport';
 import InventoryManager from './components/InventoryManager';
 import CustomerManager from './components/CustomerManager';
 import SettingsManager from './components/SettingsManager';
+import PaginationApp from './components/PaginationApp'; // 2. Import komponen baru
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('kasir');
@@ -24,12 +27,13 @@ export default function App() {
     { id: 'laporan', label: 'Laporan Penjualan', icon: BarChart3 },
     { id: 'stok', label: 'Kelola Stok', icon: Package },
     { id: 'pelanggan', label: 'Pelanggan', icon: Users },
+    { id: 'paginasi', label: 'Modul Paginasi', icon: FileText }, // 3. Tambahkan ke Menu Navigasi
     { id: 'pengaturan', label: 'Pengaturan', icon: Settings },
   ];
 
   return (
     <div className="flex h-screen w-screen bg-slate-50 overflow-hidden relative font-sans">
-      {/* Backdrop Gelap saat Navigation Drawer Kiri Terbuka */}
+      {/* Backdrop */}
       {isSidebarOpen && (
         <div
           className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 transition-opacity"
@@ -37,7 +41,7 @@ export default function App() {
         />
       )}
 
-      {/* Navigation Drawer (Sidebar Menu Kiri) */}
+      {/* Navigation Drawer */}
       <aside
         className={`fixed top-0 left-0 z-50 h-full w-64 bg-[#034D35] text-white p-5 flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-in-out select-none ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
@@ -98,9 +102,8 @@ export default function App() {
         </div>
       </aside>
 
-      {/* Area Konten Utama */}
+      {/* Main Content */}
       <div className="flex-1 flex flex-col h-full overflow-hidden">
-        {/* Top Header Navbar */}
         <header className="h-14 bg-white border-b border-slate-200/80 px-4 flex items-center gap-3 shrink-0">
           <button
             onClick={() => setIsSidebarOpen(true)}
@@ -114,12 +117,12 @@ export default function App() {
           </span>
         </header>
 
-        {/* Dynamic View */}
         <main className="flex-1 h-[calc(100vh-56px)] overflow-hidden relative">
           {activeTab === 'kasir' && <PosSystem />}
           {activeTab === 'laporan' && <SalesReport />}
           {activeTab === 'stok' && <InventoryManager />}
           {activeTab === 'pelanggan' && <CustomerManager />}
+          {activeTab === 'paginasi' && <PaginationApp />} {/* 4. Render Komponen di sini */}
           {activeTab === 'pengaturan' && <SettingsManager />}
         </main>
       </div>
